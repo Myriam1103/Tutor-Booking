@@ -1,0 +1,45 @@
+<h1>Tableau de bord tuteur</h1>
+<h3>
+  Bienvenue {{ tutorName }}
+</h3>
+
+<ul>
+  @for (booking of bookings; track booking.id) {
+
+    <li>
+      Élève : {{ booking.studentName }}
+
+      <br>
+
+      Matière : {{ booking.subject }}
+
+      <br>
+
+      Date : {{ getBookingDate(booking) }}
+
+      <br>
+
+      Heure : {{ booking.lessonTime }}
+
+      <br>
+
+      Statut : {{ booking.status }}
+
+      <br>
+
+@if (booking.status === 'EN_ATTENTE') {
+
+  <button type="button" (click)="acceptBooking(booking.id)">
+    Accepter
+  </button>
+
+  <button type="button" (click)="refuseBooking(booking.id)">
+    Refuser
+  </button>
+
+}
+    </li>
+
+    <br>
+  }
+</ul>

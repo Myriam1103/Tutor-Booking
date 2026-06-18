@@ -1,0 +1,33 @@
+<h2>Tableau de bord</h2>
+
+<h3>
+  Bienvenue sur Tutor Booking 
+  {{ firstname }} {{ lastname }} 👋
+</h3>
+
+
+<p>Nombre total de réservations : {{ bookings.length }}</p>
+<h5>Cliquez sur "Tableau de Bord" afin d'actualiser vos reservations</h5>
+
+
+<hr>
+
+<h3>Dernières réservations</h3>
+
+<ul>
+  @for (booking of bookings; track booking.id) {
+    <li>
+      Étudiant : {{ booking.studentName }}
+      |
+      Tuteur : {{ booking.tutorName }}
+      |
+      Matière : {{ booking.subject }}
+      |
+      Statut : {{ booking.status }}
+    </li>
+  }
+</ul>
+
+<button (click)="logout()">
+  Déconnexion
+</button>

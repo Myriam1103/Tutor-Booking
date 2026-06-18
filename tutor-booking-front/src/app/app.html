@@ -1,0 +1,18 @@
+<nav class="navbar">
+  <h1>Tutor Booking</h1>
+
+  <div>
+    <a routerLink="/login">Connexion</a>
+
+    @if (role !== 'TUTOR') {
+      <a routerLink="/register">Inscription</a>
+      <a routerLink="/bookings">Réservations</a>
+    }
+
+    <a (click)="goToDashboard()">Tableau de bord</a>
+  </div>
+</nav>
+
+<main class="container">
+  <router-outlet></router-outlet>
+</main>
